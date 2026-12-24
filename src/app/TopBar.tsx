@@ -1,7 +1,7 @@
 import { GitMergeIcon, KeyIcon, MarkGithubIcon } from '@primer/octicons-react';
 import { Link, useLocation, useParams } from 'react-router';
-import { openTokenDialog } from '@/shared/openTokenDialog';
-import { GitHubTokenDialog } from './GitHubTokenDialog';
+import { GitHubTokenDialog } from '@/features/github-token/GitHubTokenDialog';
+import { openTokenDialog } from '@/features/github-token/openTokenDialog';
 import './TopBar.css';
 
 /** The bar across the top: home, the repository the page is in, and the way out to GitHub. */

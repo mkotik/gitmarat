@@ -1,11 +1,10 @@
 import { Link } from 'react-router';
-import { useDocumentTitle } from '@/shared/useDocumentTitle';
 
 /** Shown for any URL that is not a page of the app. */
 export function NotFoundPage() {
-  useDocumentTitle('Page not found · gitmarat');
   return (
     <main className="notice">
+      <title>Page not found · gitmarat</title>
       <h1>Page not found</h1>
       <p>
         gitmarat opens pull requests at the address GitHub gives them: <code>/owner/repo/pull/123</code>, with{' '}

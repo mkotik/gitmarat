@@ -1,0 +1,25 @@
+.diff-viewer {
+  min-width: 0;
+  height: 100%;
+}
+.diff-viewer-scroller {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: auto;
+  /* What the diff library takes its looks from. Its own rules are in a shadow root. */
+  --diffs-font-family: var(--font-mono);
+  --diffs-font-size: 12px;
+  --diffs-line-height: 20px;
+  --diffs-tab-size: 4;
+  --diffs-light-bg: var(--bg);
+  --diffs-dark-bg: var(--bg);
+  --diffs-bg-separator-override: var(--diff-hunk);
+}
+.diff-viewer diffs-container {
+  /* A shadow and not a border, which would add to the height the viewer has worked out. */
+  box-shadow: 0 0 0 1px var(--border);
+}
+/* With Cmd held over a name that has somewhere to go. */
+.linking .diff-viewer {
+  cursor: pointer;
+}

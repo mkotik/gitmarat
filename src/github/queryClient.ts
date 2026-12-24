@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { GitHubError } from './client';
+import { describeError } from './describeError';
 
 /** Holds what has been loaded from GitHub, so going back to a tab or a pull request is instant. */
 export const queryClient = new QueryClient({
@@ -10,7 +10,7 @@ export const queryClient = new QueryClient({
       gcTime: 30 * 60_000,
       // GitHub said no: asking again gets the same answer and costs a request. A dropped
       // connection is worth another try.
-      retry: (failures, error) => !(error instanceof GitHubError) && failures < 2,
+      retry: (failures, error) => describeError(error).status === null && failures < 2,
     },
   },
 });

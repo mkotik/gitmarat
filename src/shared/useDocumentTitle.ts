@@ -1,8 +1,0 @@
-import { useEffect } from 'react';
-
-/** Names the browser tab after the page on screen. */
-export function useDocumentTitle(title: string): void {
-  useEffect(() => {
-    document.title = title;
-  }, [title]);
-}

@@ -1,0 +1,36 @@
+/* Fills the window under the tabs. The sidebar and the diffs each scroll in a box of their own. */
+.files-changed {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  height: calc(100vh - var(--tab-nav-height));
+  padding: 0 16px;
+}
+.files-changed[data-sidebar='closed'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.files-changed[data-sidebar='closed'] .files-sidebar {
+  display: none;
+}
+@media (max-width: 900px) {
+  .files-changed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .files-changed .files-sidebar {
+    display: none;
+  }
+}
+
+.files-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.files-toolbar .button.icon + .button.icon {
+  margin-left: -8px;
+}
+.files-toolbar .button:last-child {
+  margin-left: auto;
+}

@@ -1,0 +1,77 @@
+.files-sidebar {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  padding: 12px 0;
+}
+.sidebar-panes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+/* Both open, they share the height. One closed leaves it all to the other. */
+.sidebar-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sidebar-pane[data-open='true'] {
+  flex: 1 1 0;
+}
+.sidebar-pane + .sidebar-pane {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-muted);
+}
+.sidebar-pane-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.sidebar-pane-heading:hover {
+  background: var(--bg-hover);
+}
+.sidebar-pane-heading[aria-expanded='false'] .octicon {
+  rotate: -90deg;
+}
+.sidebar-pane-heading small {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}
+.sidebar-pane-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* In the middle of the gap between the sidebar and the files. */
+.sidebar-grip {
+  position: absolute;
+  top: 0;
+  right: -12px;
+  bottom: 0;
+  width: 8px;
+  touch-action: none;
+  cursor: col-resize;
+}
+.sidebar-grip:is(:hover, :active)::after {
+  content: '';
+  position: absolute;
+  inset: 0 3px;
+  background: var(--accent);
+}

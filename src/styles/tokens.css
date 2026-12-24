@@ -28,25 +28,12 @@
   --neutral-emphasis: light-dark(#59636e, #656c76);
   --tab-selected: light-dark(#fd8c73, #f78166);
 
-  --diff-add-line: light-dark(#dafbe1, #2ea04326);
-  --diff-add-number: light-dark(#aceebb, #3fb9504d);
-  --diff-delete-line: light-dark(#ffebe9, #f851491a);
-  --diff-delete-number: light-dark(#ffcecb, #f851494d);
-  --diff-hunk-line: light-dark(#ddf4ff, #388bfd1a);
-  --diff-hunk-number: light-dark(#b6e3ff, #388bfd66);
+  /* Opaque: the diff library lays two of it on top of each other. */
+  --diff-hunk: color-mix(in srgb, var(--accent) 12%, var(--bg));
 
-  /* What a search found, the one match being looked at, and the lines picked for a comment. */
+  /* What a search found, and the one match being looked at. */
   --match: light-dark(#ffe9a3, #5c4a12);
   --match-current: light-dark(#ffb52e, #9a6a00);
-  --line-picked: light-dark(#fff8c5, #bb800926);
-
-  --syntax-comment: light-dark(#59636e, #9198a1);
-  --syntax-keyword: light-dark(#cf222e, #ff7b72);
-  --syntax-entity: light-dark(#6639ba, #d2a8ff);
-  --syntax-constant: light-dark(#0550ae, #79c0ff);
-  --syntax-string: light-dark(#0a3069, #a5d6ff);
-  --syntax-variable: light-dark(#953800, #ffa657);
-  --syntax-tag: light-dark(#116329, #7ee787);
 
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;

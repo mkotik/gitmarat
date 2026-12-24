@@ -30,4 +30,14 @@ GitHub allows 60 requests an hour without a token, which is twelve pull requests
 
 ## Where things are
 
-React 19, TypeScript, Vite, react-router, TanStack Query, zustand. `src/routes.tsx` lists every URL, and the folders under `src/pages/` are named for what is on screen. The full map, and the rules that keep the Files changed tab fast, are in [AGENTS.md](AGENTS.md).
+React 19, TypeScript, Vite, react-router, TanStack Query, zustand. [`@pierre/diffs`](https://diffs.com) draws the diffs and [Octokit](https://github.com/octokit/core.js) talks to GitHub.
+
+```
+src/app          routes and the frame of the page
+src/features     one folder for each thing on screen: conversation, commits, files-changed, comments, ...
+src/components   small pieces used by several features
+src/github       every request to GitHub
+src/styles       colours, type and sizes
+```
+
+The full map, and the rules that keep the Files changed tab fast, are in [AGENTS.md](AGENTS.md).

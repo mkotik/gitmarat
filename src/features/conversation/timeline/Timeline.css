@@ -1,0 +1,164 @@
+/* The line down the left that everything in the conversation hangs on. Badges and commit icons
+   are centred on it, 20px in. */
+.timeline {
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 19px;
+  width: 2px;
+  background: var(--border-muted);
+}
+.timeline > * {
+  position: relative;
+}
+
+.comment-box {
+  margin: 16px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.timeline > .comment-box:first-child {
+  margin-top: 0;
+}
+.comment-box-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 16px;
+  color: var(--fg-muted);
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.comment-box-labels {
+  display: flex;
+  gap: 4px;
+}
+.comment-box > .reactions {
+  margin: 0;
+  padding: 0 16px 12px;
+}
+.comment-box > .composer {
+  margin: 8px;
+}
+.comment-box .markdown-body {
+  padding: 16px;
+}
+.comment-box-empty {
+  padding: 16px;
+  font-style: italic;
+  color: var(--fg-muted);
+}
+
+.timeline-row {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+}
+.timeline-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 4px;
+  color: var(--fg-muted);
+  background: light-dark(#f6f8fa, #212830);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+.timeline-badge[data-tone] {
+  color: var(--fg-on-emphasis);
+}
+.timeline-badge[data-tone='success'] {
+  background: var(--success-emphasis);
+}
+.timeline-badge[data-tone='danger'] {
+  background: var(--danger-emphasis);
+}
+.timeline-badge[data-tone='done'] {
+  background: var(--done-emphasis);
+}
+.timeline-row-sentence {
+  min-width: 0;
+  padding-top: 5px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+  color: var(--fg-muted);
+}
+.timeline-row-sentence strong {
+  color: var(--fg);
+}
+
+.timeline-commits {
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+.timeline-commit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 4px 12px;
+}
+.timeline-commit-icon {
+  flex: none;
+  color: var(--fg-muted);
+  /* Hides the timeline's line behind the icon. */
+  background: var(--bg);
+}
+.timeline-commit-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}
+
+/* What a review holds sits to the right of the line. */
+.timeline-review-content {
+  display: grid;
+  gap: 16px;
+  margin-left: 44px;
+}
+.timeline-review-content:not(:empty) {
+  padding-bottom: 8px;
+}
+.timeline-review-content .comment-box {
+  margin: 0;
+}
+
+.review-thread {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.review-thread-path {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  overflow-wrap: anywhere;
+  color: var(--fg-muted);
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border);
+}
+.review-thread .diff-snippet {
+  --diffs-font-family: var(--font-mono);
+  --diffs-font-size: 12px;
+  --diffs-line-height: 20px;
+  --diffs-tab-size: 4;
+  border-bottom: 1px solid var(--border);
+}
+/* About as tall as the four lines to come. */
+.diff-snippet-loading {
+  height: 96px;
+}
