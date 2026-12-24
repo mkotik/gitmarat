@@ -1,0 +1,102 @@
+.hover-card {
+  position: fixed;
+  z-index: 10;
+  width: max-content;
+  max-width: min(760px, 100vw - 16px);
+  max-height: min(520px, 100vh - 16px);
+  padding: 10px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 12px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.hover-card code {
+  font: 12px/1.6 var(--font-mono);
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hover-card pre {
+  margin: 0;
+}
+.hover-card pre code {
+  display: block;
+}
+.hover-card pre code + code {
+  padding-left: 4ch;
+}
+.hover-card p {
+  color: var(--fg-muted);
+}
+.hover-card mark {
+  color: inherit;
+  background: var(--match);
+  border-radius: 2px;
+}
+.hover-card-where {
+  padding: 0;
+  text-align: left;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hover-card-where:hover {
+  text-decoration: underline;
+}
+.hover-card .hover-card-comment {
+  max-height: 9lh;
+  margin-top: 8px;
+  overflow-y: auto;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+.hover-card-members {
+  margin-top: 8px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+}
+.hover-card-uses:not(:first-child) {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-muted);
+}
+.hover-card-uses .button {
+  height: 20px;
+  margin-left: 8px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+.hover-card-uses strong {
+  display: block;
+  margin-top: 6px;
+}
+.hover-card-uses strong .label {
+  margin-left: 6px;
+}
+.hover-card-use {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  padding: 1px 4px;
+  text-align: left;
+  font: 12px/1.6 var(--font-mono);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.hover-card-use:hover {
+  background: var(--bg-hover);
+}
+.hover-card-use > .muted {
+  flex: none;
+  min-width: 4ch;
+  text-align: right;
+}

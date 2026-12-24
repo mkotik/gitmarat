@@ -1,0 +1,5 @@
+/* github-markdown-css draws a whole page of markdown. Here it is a comment inside a box. */
+.markdown-body {
+  font-size: 14px;
+  background: none;
+}

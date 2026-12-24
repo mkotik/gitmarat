@@ -1,0 +1,38 @@
+.review-changes {
+  margin-left: 8px;
+}
+.review-changes > .button {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.review-changes-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 16px;
+  display: grid;
+  gap: 12px;
+  width: min(560px, 100vw - 32px);
+  padding: 16px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.review-changes-panel fieldset {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.review-changes-panel legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+.review-changes-panel label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}

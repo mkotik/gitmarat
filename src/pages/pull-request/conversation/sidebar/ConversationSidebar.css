@@ -1,0 +1,52 @@
+.conversation-sidebar {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+.sidebar-section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+.sidebar-section:first-child {
+  padding-top: 0;
+}
+.sidebar-section h2 {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sidebar-person {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+.sidebar-standing {
+  display: flex;
+  margin-left: auto;
+}
+.sidebar-standing[data-standing='requested'] {
+  color: var(--attention);
+}
+.sidebar-standing[data-standing='approved'] {
+  color: var(--success);
+}
+.sidebar-standing[data-standing='changes_requested'] {
+  color: var(--danger);
+}
+
+.sidebar-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+/* The label's own colour, solid in light mode. In dark mode GitHub tints with it instead. */
+.label-pill {
+  padding: 0 7px;
+  font-weight: 500;
+  line-height: 18px;
+  color: light-dark(var(--label-ink), color-mix(in srgb, var(--label) 65%, white));
+  background: light-dark(var(--label), color-mix(in srgb, var(--label) 18%, transparent));
+  border: 1px solid light-dark(transparent, color-mix(in srgb, var(--label) 30%, transparent));
+  border-radius: 2em;
+}

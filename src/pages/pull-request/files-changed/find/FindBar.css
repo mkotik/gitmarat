@@ -1,0 +1,23 @@
+/* Hangs from the lower right corner of the file's header, which sticks to the top while the file
+   scrolls under it. So it stays inside the file it looks in. */
+.find-bar {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 12px;
+  width: min(480px, 100% - 24px);
+  padding: 6px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow);
+}
+.find-bar-status {
+  flex: none;
+  min-width: 9ch;
+  padding: 0 6px;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}

@@ -1,0 +1,30 @@
+.diffstat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 12px/1.5 var(--font-sans);
+  white-space: nowrap;
+}
+.diffstat-added {
+  color: var(--success);
+}
+.diffstat-deleted {
+  color: var(--danger);
+}
+.diffstat-blocks {
+  display: inline-flex;
+  gap: 1px;
+}
+.diffstat-blocks span {
+  width: 8px;
+  height: 8px;
+  background: var(--bg-neutral);
+  outline: 1px solid var(--border-muted);
+  outline-offset: -1px;
+}
+.diffstat-blocks [data-kind='added'] {
+  background: var(--success-emphasis);
+}
+.diffstat-blocks [data-kind='deleted'] {
+  background: var(--danger-emphasis);
+}

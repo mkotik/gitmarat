@@ -1,0 +1,70 @@
+.thread-comments {
+  font: 14px/1.5 var(--font-sans);
+}
+.thread-comments summary {
+  padding: 10px 16px;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.thread-comment {
+  padding: 12px 16px;
+}
+.thread-comment + .thread-comment,
+.thread-comments summary + .thread-comment {
+  border-top: 1px solid var(--border-muted);
+}
+.thread-comment header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--fg-muted);
+}
+.thread-footer {
+  display: grid;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-muted);
+  border-top: 1px solid var(--border-muted);
+}
+.thread-footer > .button {
+  justify-self: start;
+}
+/* Looks like the box it opens. */
+.thread-reply {
+  height: 32px;
+  padding: 0 12px;
+  text-align: left;
+  color: var(--fg-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: text;
+}
+
+.comment-actions {
+  display: flex;
+  margin-left: auto;
+}
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+.reaction {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 2em;
+}
+.reaction:enabled {
+  cursor: pointer;
+}
+.reaction:enabled:hover {
+  background: var(--accent-bg);
+}

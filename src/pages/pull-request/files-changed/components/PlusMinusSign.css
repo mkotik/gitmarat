@@ -1,0 +1,11 @@
+.plus-minus {
+  flex: none;
+  width: 1ch;
+  font-family: var(--font-mono);
+}
+.plus-minus[data-kind='add'] {
+  color: var(--success);
+}
+.plus-minus[data-kind='delete'] {
+  color: var(--danger);
+}

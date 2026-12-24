@@ -1,0 +1,47 @@
+.tab-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--tab-nav-height);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.tab-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 16px 0 8px;
+}
+.tab-nav .tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* One pixel taller than the bar's inside, so the line under the open tab covers the bar's own. */
+  height: calc(100% + 1px);
+  padding: 0 8px;
+  white-space: nowrap;
+  color: var(--fg);
+  border-bottom: 2px solid transparent;
+}
+.tab-nav .tab:hover {
+  text-decoration: none;
+  border-bottom-color: var(--border);
+}
+.tab-nav .tab[aria-current='page'] {
+  font-weight: 600;
+  border-bottom-color: var(--tab-selected);
+}
+.tab-nav .tab .octicon {
+  color: var(--fg-muted);
+}
+.to-top {
+  height: 28px;
+  margin: 0 8px 0 auto;
+  padding: 0 10px;
+  font-size: 12px;
+}
+/* Hidden rather than gone: it also holds what follows it to the right. */
+.to-top:disabled {
+  visibility: hidden;
+}

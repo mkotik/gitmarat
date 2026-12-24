@@ -1,0 +1,100 @@
+.functions-list {
+  flex: 1;
+  overflow-y: auto;
+  /* How open a function is, by colour. Not green or red, which mean added and deleted. */
+  --access: var(--border);
+}
+.functions-list > p {
+  padding: 4px;
+  font-size: 12px;
+}
+.functions-list > .functions-package {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-family: var(--font-mono);
+  background: var(--bg);
+}
+.functions-list [data-access='public'] {
+  --access: var(--accent);
+}
+.functions-list [data-access='protected'] {
+  --access: var(--attention);
+}
+.functions-list [data-access=''] {
+  --access: var(--fg-muted);
+}
+.functions-list [data-access='private'] {
+  --access: var(--done-emphasis);
+}
+.functions-access {
+  padding: 6px 4px 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--access);
+}
+
+/* Two lines, each cut to the width of the sidebar. */
+.function-row {
+  display: block;
+  width: calc(100% - 4px);
+  margin: 0 0 2px 4px;
+  padding: 3px 6px;
+  text-align: left;
+  font: 12px/1.5 var(--font-mono);
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-left: 3px solid var(--access);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  cursor: pointer;
+}
+.function-row:hover {
+  background: var(--bg-hover);
+}
+.function-row[aria-current] {
+  background: var(--accent-bg);
+}
+.function-row code {
+  font: inherit;
+}
+.function-row-main {
+  display: flex;
+  gap: 6px;
+}
+/* When there is no room, what it gives back gives way first, then the type it belongs to. The numbers
+   are this large because a name that gives up even a tenth of a pixel is cut short. */
+.function-row-name {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.function-row-name strong {
+  flex: 0 1 auto;
+  font-weight: 600;
+}
+.function-row-name .muted {
+  flex: 0 999999 auto;
+}
+.function-row :is(strong, .muted, .function-row-returns),
+.function-row-takes {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.function-row-returns {
+  flex: 0 999999 auto;
+  min-width: 0;
+  color: var(--fg-muted);
+}
+.function-row-changes {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin-left: auto;
+}
+.function-row-takes {
+  display: block;
+  /* Under the name, past the plus or minus. */
+  padding-left: calc(1ch + 6px);
+  color: var(--fg-muted);
+}

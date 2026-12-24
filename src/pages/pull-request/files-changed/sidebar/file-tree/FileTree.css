@@ -1,0 +1,87 @@
+.file-tree {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.file-tree-list {
+  flex: 1;
+  overflow-y: auto;
+}
+.file-tree .text-input {
+  flex: none;
+  margin: 4px 0 8px;
+}
+.file-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each level in from the one above. */
+.file-tree ul ul {
+  padding-left: 16px;
+}
+
+.file-tree summary,
+.file-tree a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  color: var(--fg);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.file-tree summary:hover,
+.file-tree a:hover {
+  text-decoration: none;
+  background: var(--bg-hover);
+}
+.file-tree a[aria-current] {
+  font-weight: 600;
+  background: var(--accent-bg);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.file-tree summary span,
+.file-tree a span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-tree summary {
+  list-style: none;
+}
+.file-tree summary::-webkit-details-marker {
+  display: none;
+}
+.file-tree .octicon {
+  flex: none;
+}
+.file-tree-chevron {
+  color: var(--fg-muted);
+}
+.file-tree details:not([open]) > summary .file-tree-chevron {
+  rotate: -90deg;
+}
+.file-tree-folder {
+  color: light-dark(#54aeff, #9198a1);
+}
+
+.file-status {
+  display: flex;
+  flex: none;
+}
+.file-status[data-status='added'],
+.file-status[data-status='copied'] {
+  color: var(--success);
+}
+.file-status[data-status='modified'] {
+  color: var(--attention);
+}
+.file-status[data-status='deleted'] {
+  color: var(--danger);
+}
+.file-status[data-status='renamed'] {
+  color: var(--fg-muted);
+}

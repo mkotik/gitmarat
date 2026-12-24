@@ -1,0 +1,76 @@
+.composer {
+  font: 14px/1.5 var(--font-sans);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.composer:focus-within {
+  border-color: var(--accent);
+}
+.composer-signed-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--fg-muted);
+}
+.composer-signed-out span {
+  margin-right: auto;
+}
+.composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border);
+  border-radius: 5px 5px 0 0;
+}
+.composer-bar > button {
+  padding: 4px 10px;
+  color: var(--fg-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.composer-bar > button[aria-pressed='true'] {
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--bg-neutral);
+}
+.markdown-toolbar {
+  display: flex;
+  margin-left: auto;
+}
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  max-height: 60vh;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  field-sizing: content;
+}
+.composer-preview {
+  min-height: 100px;
+  padding: 10px 12px;
+}
+.composer-problem {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  color: var(--danger);
+}
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px;
+}

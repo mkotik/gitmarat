@@ -1,0 +1,29 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border);
+}
+.top-bar-home {
+  display: flex;
+  color: var(--fg);
+}
+.top-bar-repository {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.top-bar-repository a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.top-bar-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}

@@ -1,0 +1,50 @@
+/* The icons are masks in CSS and not elements, so a line's text stays only its code. */
+.diff-rows .line > button {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  /* Left selectable, a button puts a blank line in copied code. Safari needs the prefix. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.diff-rows .line > button::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  background: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}
+/* They stay in the last line the pointer was on. */
+.diff-rows .line:not(:hover, .picked) > button {
+  display: none;
+}
+.diff-rows .line > .line-comment-button {
+  left: calc(var(--gutter) - 10px);
+  z-index: 1;
+  color: var(--fg-on-emphasis);
+  background: light-dark(#0969da, #1f6feb);
+  box-shadow: 0 1px 3px #0003;
+  --icon: url('./plus.svg');
+}
+.diff-rows .line > .line-copy-button {
+  right: 4px;
+  color: var(--fg-muted);
+  background: var(--bg-muted);
+  --icon: url('./copy.svg');
+}
+.diff-rows .line > .line-copy-button:hover {
+  color: var(--fg);
+}
+.diff-rows .line.picked {
+  background: var(--line-picked);
+}
+.file-diff .diff-rows .line::before {
+  cursor: pointer;
+}

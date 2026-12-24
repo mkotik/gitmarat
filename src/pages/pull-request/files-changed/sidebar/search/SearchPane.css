@@ -1,0 +1,78 @@
+/* The results scroll under the box, which stays put. */
+.search-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.search-pane > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+.search-pane > p {
+  min-height: 1lh;
+  margin: 8px 4px;
+  font-size: 12px;
+}
+.search-results {
+  overflow-y: auto;
+}
+.search-results summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  font-size: 13px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.search-results summary::-webkit-details-marker {
+  display: none;
+}
+.search-results details:not([open]) > summary > .octicon {
+  rotate: -90deg;
+}
+.search-results summary > .octicon {
+  flex: none;
+  color: var(--fg-muted);
+}
+.search-results summary > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.search-results small {
+  color: var(--fg-muted);
+}
+.search-hit {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  padding: 2px 4px 2px 24px;
+  text-align: left;
+  font: 12px/1.6 var(--font-mono);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.search-hit code {
+  min-width: 0;
+  overflow: hidden;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.search-hit mark {
+  color: inherit;
+  background: var(--match);
+}
+:is(.search-results summary, .search-hit):hover {
+  background: var(--bg-hover);
+}
+.search-hit[aria-current] {
+  background: var(--accent-bg);
+}

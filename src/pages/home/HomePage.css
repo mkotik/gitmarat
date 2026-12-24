@@ -1,0 +1,12 @@
+.home-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.home-form .text-input {
+  flex: 1;
+  min-width: 0;
+}
+.home .home-error {
+  color: var(--danger);
+}

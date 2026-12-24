@@ -1,0 +1,22 @@
+.conversation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+.add-comment {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border-muted);
+}
+.add-comment h2 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .conversation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

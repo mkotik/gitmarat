@@ -1,0 +1,29 @@
+.token-dialog {
+  width: min(480px, 100% - 32px);
+  padding: 20px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px light-dark(#25292e1f, #010409);
+}
+.token-dialog::backdrop {
+  background: light-dark(#25292e66, #010409a6);
+}
+.token-dialog form {
+  display: grid;
+  gap: 12px;
+}
+.token-dialog h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.token-dialog-status {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+.token-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

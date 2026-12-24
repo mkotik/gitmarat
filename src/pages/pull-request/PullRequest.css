@@ -1,0 +1,40 @@
+/* What the header and the three tabs all use. */
+
+/* A column of page width, centred. Conversation and Commits sit in one. The header and Files
+   changed do not: they are as wide as the window. */
+.page-column {
+  max-width: var(--page-width);
+  /* Only the sides: what is in the column sets its own space above and below. */
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* A tab that is not open: in the page, laid out once, and skipped by the browser. See TabPane. */
+.tab-pane[data-open='false'] {
+  height: 0;
+  overflow: hidden;
+  content-visibility: hidden;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--fg);
+}
+.user-name + .label {
+  margin-left: 4px;
+}
+
+.branch-name {
+  padding: 2px 6px;
+  font: 12px/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-radius: var(--radius);
+}
+
+.tab-status {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--fg-muted);
+}
